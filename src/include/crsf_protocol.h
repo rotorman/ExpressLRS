@@ -67,6 +67,7 @@ typedef enum : uint8_t
     CRSF_FRAMETYPE_RC_CHANNELS_PACKED = 0x16,
     CRSF_FRAMETYPE_ATTITUDE = 0x1E,
     CRSF_FRAMETYPE_FLIGHT_MODE = 0x21,
+    CRSF_FRAMETYPE_FORCE = 0x24,
     // Extended Header Frames, range: 0x28 to 0x96
     CRSF_FRAMETYPE_DEVICE_PING = 0x28,
     CRSF_FRAMETYPE_DEVICE_INFO = 0x29,
@@ -373,6 +374,12 @@ typedef struct crsf_sensor_flight_mode_s
 {
     char flight_mode[16];
 } PACKED crsf_flight_mode_t;
+
+// CRSF_FRAMETYPE_FORCE
+typedef struct crsf_sensor_force_s
+{
+    int16_t force; // Big-endian (MSB first) signed torque/current value
+} PACKED crsf_sensor_force_t;
 
 /*
  * 0x14 Link statistics
